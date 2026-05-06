@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Rit Physics Lab</title>
+    <meta
+      name="description"
+      content="Experience next-generation physics education in a floating anti-gravity science dome."
+    />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Outfit:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              space: {
+                600: "#1a2341",
+                700: "#111827",
+                800: "#0a0f1e",
+                900: "#030712",
+              },
+            },
+            fontFamily: {
+              sans: ["Inter", "system-ui", "sans-serif"],
+              mono: ["JetBrains Mono", "monospace"],
+            },
+          },
+        },
+      };
+    </script>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body
+    class="antialiased bg-gray-900 text-white min-h-screen overflow-x-hidden"
+  >
+    <div class="star-field"></div>
+    <div class="data-grid fixed inset-0 z-0 pointer-events-none"></div>
+
+    <nav
+      id="navbar"
+      class="fixed top-0 left-0 right-0 z-50 transition-all duration-500 bg-transparent"
+    >
+      <div class="max-w-7xl mx-auto px-4 sm:px-6">
+        <div class="flex items-center justify-between h-16 sm:h-20">
+          <!-- Logo -->
+          <a
+            href="#"
+            onclick="navigate('home')"
+            class="flex items-center gap-2 sm:gap-3 group"
+          >
+            <div class="relative w-8 h-8 sm:w-10 sm:h-10">
+              <div
+                class="absolute inset-0 rounded-xl bg-gradient-to-br from-cyan-500 to-purple-600 animate-pulse opacity-60"
+              ></div>
+              <div
+                class="relative w-full h-full rounded-xl bg-gradient-to-br from-cyan-500 to-purple-600 flex items-center justify-center"
+              >
+                <span class="text-white font-bold text-xs sm:text-sm"
+                  >RLAB</span
+                >
+              </div>
+            </div>
+            <div class="hidden sm:block">
+              <h1 class="text-base sm:text-lg font-bold holo-text"></h1>
+              <p
+                class="text-[10px] text-cyan-400/60 -mt-1 tracking-widest uppercase"
+              >
+                Rit Physics Lab
+              </p>
+            </div>
+            <span class="sm:hidden text-sm font-bold holo-text"></span>
+          </a>
+
+          <!-- Desktop Navigation -->
+          <div class="hidden md:flex items-center gap-1">
+            <a
+              href="#"
+              onclick="navigate('home')"
+              class="px-4 py-2 rounded-lg text-sm font-medium text-gray-300 hover:text-cyan-400 hover:bg-cyan-400/5 transition-all duration-300 flex items-center gap-2"
+              ><span class="text-xs">🔬</span>Lab</a
+            >
+            <a
+              href="#experiments"
+              onclick="navigate('home')"
+              class="px-4 py-2 rounded-lg text-sm font-medium text-gray-300 hover:text-cyan-400 hover:bg-cyan-400/5 transition-all duration-300 flex items-center gap-2"
+              ><span class="text-xs">⚗️</span>Experiments</a
+            >
+            <a
+              href="#tools"
+              onclick="navigate('home')"
+              class="px-4 py-2 rounded-lg text-sm font-medium text-gray-300 hover:text-cyan-400 hover:bg-cyan-400/5 transition-all duration-300 flex items-center gap-2"
+              ><span class="text-xs">🔧</span>Tools</a
+            >
+            <a
+              href="#about"
+              onclick="navigate('home')"
+              class="px-4 py-2 rounded-lg text-sm font-medium text-gray-300 hover:text-cyan-400 hover:bg-cyan-400/5 transition-all duration-300 flex items-center gap-2"
+              ><span class="text-xs">📡</span>About</a
+            >
+          </div>
+
+          <!-- Right Side -->
+          <div class="flex items-center gap-3 sm:gap-4">
+            <div
+              class="hidden sm:flex items-center gap-3 px-4 py-2 rounded-xl bg-[rgba(0,212,255,0.05)] border border-[rgba(0,212,255,0.1)]"
+            >
+              <div class="flex items-center gap-2">
+                <div
+                  class="w-2 h-2 rounded-full bg-green-400 animate-pulse"
+                ></div>
+                <span class="text-xs text-green-400 font-medium">ONLINE</span>
+              </div>
+              <div class="w-px h-4 bg-cyan-800"></div>
+              <span
+                id="nav-clock"
+                class="text-xs font-mono text-cyan-400/80"
+              ></span>
+            </div>
+            <div
+              class="hidden lg:flex items-center gap-2 px-3 py-1.5 rounded-lg bg-purple-500/10 border border-purple-500/20"
+            >
+              <div
+                class="w-6 h-6 rounded-full bg-gradient-to-br from-purple-500 to-pink-500 flex items-center justify-center"
+              >
+                <span class="text-[10px]">👨‍🔬</span>
+              </p>
+              <span class="text-xs font-medium text-purple-300"
+                >Student Mode</span
+              >
+            </div>
+            <button
+              id="mobile-menu-btn"
+              class="md:hidden p-2 rounded-lg hover:bg-cyan-400/10 transition-colors"
+            >
+              <div class="w-5 h-5 flex flex-col justify-center gap-1">
+                <span class="block w-5 h-0.5 bg-cyan-400 transition-all"></span>
+                <span class="block w-5 h-0.5 bg-cyan-400 transition-all"></span>
+                <span class="block w-5 h-0.5 bg-cyan-400 transition-all"></span>
+              </div>
+            </button>
+          </div>
+        </div>
+      </div>
+      <div
+        id="mobile-menu"
+        class="hidden md:hidden bg-[rgba(3,7,18,0.95)] backdrop-blur-xl border-t border-[rgba(0,212,255,0.1)] transition-all"
+      >
+        <div class="px-4 py-4 space-y-2">
+          <a
+            href="#"
+            onclick="
+              navigate('home');
+              document.getElementById('mobile-menu').classList.add('hidden');
+            "
+            class="flex items-center gap-3 px-4 py-3 rounded-xl text-gray-300 hover:text-cyan-400 hover:bg-cyan-400/5 transition-all"
+            ><span>🔬</span><span class="font-medium">Lab Home</span></a
+          >
+          <a
+            href="#experiments"
+            onclick="
+              navigate('home');
+              document.getElementById('mobile-menu').classList.add('hidden');
+            "
+            class="flex items-center gap-3 px-4 py-3 rounded-xl text-gray-300 hover:text-cyan-400 hover:bg-cyan-400/5 transition-all"
+            ><span>⚗️</span><span class="font-medium">Experiments</span></a
+          >
+          <a
+            href="#tools"
+            onclick="
+              navigate('home');
+              document.getElementById('mobile-menu').classList.add('hidden');
+            "
+            class="flex items-center gap-3 px-4 py-3 rounded-xl text-gray-300 hover:text-cyan-400 hover:bg-cyan-400/5 transition-all"
+            ><span>🔧</span><span class="font-medium">Tools</span></a
+          >
+          <a
+            href="#about"
+            onclick="
+              navigate('home');
+              document.getElementById('mobile-menu').classList.add('hidden');
+            "
+            class="flex items-center gap-3 px-4 py-3 rounded-xl text-gray-300 hover:text-cyan-400 hover:bg-cyan-400/5 transition-all"
+            ><span>📡</span><span class="font-medium">About</span></a
+          >
+        </div>
+      </div>
+    </nav>
+
+    <!-- App Container (Dynamic Content injected here) -->
+    <div id="app-container" class="relative z-10 w-full min-h-screen"></div>
+
+    <!-- Scripts -->
+    <script src="data.js"></script>
+    <script src="physics.js"></script>
+    <script src="simulations.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,398 @@
+/* ========================================
+   AntiGravity Virtual Physics Lab
+   Design System & Global Styles
+   ======================================== */
+
+:root {
+  --color-neon-blue: #00d4ff;
+  --color-neon-cyan: #06f0e8;
+  --color-neon-purple: #a855f7;
+  --color-neon-pink: #ec4899;
+  --color-neon-green: #22d3ee;
+  --color-neon-orange: #f59e0b;
+}
+
+/* Base Reset */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0a0f1e;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(
+    180deg,
+    var(--color-neon-blue),
+    var(--color-neon-purple)
+  );
+  border-radius: 3px;
+}
+
+.star-field {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.star-field::before,
+.star-field::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.star-field::before {
+  background-image:
+    radial-gradient(1px 1px at 20px 30px, #fff, transparent),
+    radial-gradient(
+      1px 1px at 40px 70px,
+      rgba(255, 255, 255, 0.8),
+      transparent
+    ),
+    radial-gradient(
+      1px 1px at 50px 160px,
+      rgba(255, 255, 255, 0.6),
+      transparent
+    ),
+    radial-gradient(1px 1px at 90px 40px, #fff, transparent),
+    radial-gradient(
+      1px 1px at 130px 80px,
+      rgba(255, 255, 255, 0.7),
+      transparent
+    ),
+    radial-gradient(2px 2px at 160px 30px, rgba(0, 212, 255, 0.5), transparent),
+    radial-gradient(1px 1px at 200px 110px, #fff, transparent),
+    radial-gradient(
+      1px 1px at 230px 50px,
+      rgba(168, 85, 247, 0.5),
+      transparent
+    ),
+    radial-gradient(1px 1px at 260px 90px, #fff, transparent),
+    radial-gradient(
+      1px 1px at 300px 140px,
+      rgba(255, 255, 255, 0.6),
+      transparent
+    );
+  background-size: 320px 200px;
+  animation: stars-drift 120s linear infinite;
+}
+
+.star-field::after {
+  background-image:
+    radial-gradient(
+      1px 1px at 10px 10px,
+      rgba(255, 255, 255, 0.5),
+      transparent
+    ),
+    radial-gradient(
+      1.5px 1.5px at 70px 60px,
+      rgba(0, 212, 255, 0.4),
+      transparent
+    ),
+    radial-gradient(
+      1px 1px at 110px 30px,
+      rgba(255, 255, 255, 0.4),
+      transparent
+    ),
+    radial-gradient(
+      1px 1px at 150px 100px,
+      rgba(168, 85, 247, 0.3),
+      transparent
+    ),
+    radial-gradient(
+      1px 1px at 180px 50px,
+      rgba(255, 255, 255, 0.6),
+      transparent
+    ),
+    radial-gradient(1px 1px at 220px 80px, rgba(6, 240, 232, 0.4), transparent),
+    radial-gradient(1.5px 1.5px at 250px 120px, #fff, transparent);
+  background-size: 280px 160px;
+  animation: stars-drift 80s linear infinite reverse;
+}
+
+@keyframes stars-drift {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-200px);
+  }
+}
+
+.glass-card {
+  background: linear-gradient(
+    135deg,
+    rgba(14, 22, 45, 0.7),
+    rgba(14, 22, 45, 0.4)
+  );
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(0, 212, 255, 0.15);
+  border-radius: 16px;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.glass-card:hover {
+  border-color: rgba(0, 212, 255, 0.4);
+  box-shadow:
+    0 0 30px rgba(0, 212, 255, 0.1),
+    inset 0 0 30px rgba(0, 212, 255, 0.05);
+  transform: translateY(-4px);
+}
+
+.neon-glow {
+  text-shadow:
+    0 0 7px rgba(0, 212, 255, 0.6),
+    0 0 10px rgba(0, 212, 255, 0.4),
+    0 0 21px rgba(0, 212, 255, 0.2);
+}
+
+.neon-glow-purple {
+  text-shadow:
+    0 0 7px rgba(168, 85, 247, 0.6),
+    0 0 10px rgba(168, 85, 247, 0.4),
+    0 0 21px rgba(168, 85, 247, 0.2);
+}
+
+.holo-gradient {
+  background: linear-gradient(
+    135deg,
+    var(--color-neon-blue),
+    var(--color-neon-purple),
+    var(--color-neon-cyan),
+    var(--color-neon-pink)
+  );
+  background-size: 300% 300%;
+  animation: holo-shift 8s ease infinite;
+}
+
+@keyframes holo-shift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.holo-text {
+  background: linear-gradient(
+    135deg,
+    var(--color-neon-blue),
+    var(--color-neon-purple),
+    var(--color-neon-cyan)
+  );
+  background-size: 200% 200%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: holo-shift 6s ease infinite;
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  33% {
+    transform: translateY(-10px) rotate(1deg);
+  }
+  66% {
+    transform: translateY(-5px) rotate(-1deg);
+  }
+}
+
+.float-animation {
+  animation: float 6s ease-in-out infinite;
+}
+
+@keyframes pulse-ring {
+  0% {
+    transform: scale(0.8);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(2.2);
+    opacity: 0;
+  }
+}
+
+.pulse-ring::before {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border: 2px solid var(--color-neon-blue);
+  border-radius: inherit;
+  animation: pulse-ring 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+.btn-neon {
+  position: relative;
+  padding: 12px 32px;
+  border: 1px solid var(--color-neon-blue);
+  background: rgba(0, 212, 255, 0.1);
+  color: var(--color-neon-blue);
+  border-radius: 12px;
+  font-weight: 600;
+  font-size: 14px;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  overflow: hidden;
+}
+
+.btn-neon::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    135deg,
+    rgba(0, 212, 255, 0.2),
+    rgba(168, 85, 247, 0.2)
+  );
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.btn-neon:hover {
+  border-color: var(--color-neon-blue);
+  box-shadow:
+    0 0 20px rgba(0, 212, 255, 0.3),
+    0 0 40px rgba(0, 212, 255, 0.1);
+  transform: translateY(-2px);
+}
+
+.btn-neon:hover::before {
+  opacity: 1;
+}
+
+.btn-primary {
+  background: linear-gradient(
+    135deg,
+    var(--color-neon-blue),
+    var(--color-neon-purple)
+  );
+  border: none;
+  color: white;
+  padding: 12px 32px;
+  border-radius: 12px;
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(0, 212, 255, 0.3);
+}
+
+.btn-primary:hover {
+  box-shadow: 0 6px 25px rgba(0, 212, 255, 0.5);
+  transform: translateY(-2px);
+}
+
+.data-grid {
+  background-image:
+    linear-gradient(rgba(0, 212, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 212, 255, 0.03) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+.station-card {
+  position: relative;
+  background: linear-gradient(
+    145deg,
+    rgba(10, 15, 30, 0.8),
+    rgba(26, 35, 65, 0.5)
+  );
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(0, 212, 255, 0.12);
+  border-radius: 20px;
+  overflow: hidden;
+  transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  cursor: pointer;
+}
+
+.station-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--color-neon-blue),
+    var(--color-neon-purple),
+    transparent
+  );
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.station-card:hover {
+  border-color: rgba(0, 212, 255, 0.35);
+  transform: translateY(-8px) scale(1.02);
+  box-shadow:
+    0 20px 60px rgba(0, 0, 0, 0.4),
+    0 0 40px rgba(0, 212, 255, 0.08);
+}
+
+.station-card:hover::before {
+  opacity: 1;
+}
+.stopwatch-display {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 2.5rem;
+  font-weight: 700;
+  letter-spacing: 4px;
+  color: var(--color-neon-cyan);
+  text-shadow: 0 0 20px rgba(6, 240, 232, 0.5);
+}
+
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 6px;
+  background: linear-gradient(
+    90deg,
+    var(--color-neon-blue),
+    var(--color-neon-purple)
+  );
+  border-radius: 3px;
+  outline: none;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  background: var(--color-neon-blue);
+  border-radius: 50%;
+  cursor: pointer;
+  box-shadow: 0 0 10px rgba(0, 212, 255, 0.5);
+  transition: all 0.2s ease;
+}
+
+input[type="range"]::-webkit-slider-thumb:hover {
+  transform: scale(1.2);
+  box-shadow: 0 0 20px rgba(0, 212, 255, 0.8);
+}
+
+@media (max-width: 768px) {
+  .stopwatch-display {
+    font-size: 1.8rem;
+  }
+}
